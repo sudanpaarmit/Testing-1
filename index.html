@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Password Generator</h2>
+
+        <input type="number" id="length" placeholder="Enter password length">
+
+        <button onclick="generatePassword()">Generate Password</button>
+
+        <div class="result-box">
+            <span id="result">Your password will appear here</span>
+            <button class="copy-btn" onclick="copyPassword()">Copy</button>
+        </div>
+    </div>
+
+    <script>
+        function generatePassword() {
+            const length = document.getElementById("length").value;
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+            let password = "";
+
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            document.getElementById("result").innerText = password;
+        }
+
+        function copyPassword() {
+            const text = document.getElementById("result").innerText;
+
+            if (text.trim() === "" || text === "Your password will appear here") {
+                alert("Please generate a password first!");
+                return;
+            }
+
+            navigator.clipboard.writeText(text);
+            alert("Password copied!");
+        }
+    </script>
+
+</body>
+</html>
